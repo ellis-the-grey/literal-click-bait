@@ -1,8 +1,8 @@
 # Literal Click Bait
 
-An offline-first, zero-permission Godot 4.3+ rhythm engine and practice sandbox by **earreverent** (`earreverent.com`).
+An inclusive, offline, zero-permission Godot 4.3+ metronome sandbox by **earreverent** (`earreverent.com`).
 
-Built on a PPQ-free continuous beat-phase clock, dynamic subdivision polygons (`1–8` steps, `1–8` DIV), a JSON-driven stereo PCM synthesizer with full Bank A / Bank B audio parity, and a locked portrait (`1080x2340`) CRT vector interface where inclusivity is engineered directly into the core design rather than bolted on as separate modes.
+Built on a continuous beat-phase clock, dynamic subdivision polygons (`1–8` steps, `1–8` DIV), a JSON-driven stereo PCM synthesizer with full Bank A / Bank B audio parity, and a locked portrait (`1080x2340`) CRT vector interface where inclusivity is engineered directly into the core design rather than bolted on as separate modes.
 
 ## Philosophy & Distribution
 - **Ultimate Inclusivity (Design-Out-the-Toggle):** Primary + Secondary duotone luminance, shape-redundant borders, opposing Bank A/B silhouettes, first-class visual polygon tracing, single-tap-first controls, unified Stereo/Mono routing, and a mandatory neutral first-run setup eliminate separate "colorblind", "tap-only", "visual mirror", or "default" modes.
