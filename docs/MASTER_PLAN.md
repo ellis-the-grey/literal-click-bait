@@ -143,24 +143,33 @@ Because inclusivity is engineered directly into the visuals, gestures, and audio
 
 ## 9. Bite-Sized Action Plan (ADHD-Friendly Execution Checklist)
 
-### Section 1: Repository Setup & Locked Viewport
-- [ ] **1.1** Initialize `ellis-the-grey/literal-click-bait` with the 5 branches (`main`, `release`, `stage`, `test`, `fuckitweball`), `.gitignore`, `.editorconfig`, `.gitattributes`, `LICENSE` (MIT), `README.md`, and `CONTRIBUTING.md`.
-- [ ] **1.2** Create the standardized folder skeleton (`core/`, `services/`, `scenes/`, `ui/`, `shaders/`, `data/`, `i18n/`, `assets/`, `tests/`, `tools/`, `docs/`).
-- [ ] **1.3** Configure `project.godot` for `1080x2340` (19.5:9), `canvas_items` stretch, `keep` aspect, portrait lock, and 2x/4x 2D MSAA.
-- [ ] **1.4** Build `scenes/main.tscn` with a safe-area container wrapper (edge-to-edge on phones, black pillarbox on desktop/web).
+## Execution Status (Updated: Dec 22, 2026)
+- **Active Phase:** Ready to begin **Section 3.1** (`services/earreverent_prefs.gd` & `services/session_store.gd`)
+- **Completed:** Section 1 (Repo Setup & Locked 1080x2340 Safe-Area Shell) & Section 2 (PPQ-Free Core Engine, JSON Stereo Synth & Extreme Verification Suite)
 
-### Section 2: PPQ-Free Core Engine & Per-Bank JSON Stereo Synth
-- [ ] **2.1** Build `core/beat_clock.gd` using monotonic `Time.get_ticks_usec()` continuous beat-phase math (`20–420 BPM`, exact `DIV 1–8`, tap tempo, drift-free live BPM drag).
-- [ ] **2.2** Port and clean `core/bank_state.gd` and `core/chain_router.gd` (`1–8` steps per bank, `1–8` DIV per bank, Bank A/B chaining, muted-step gating, independent per-bank voice & pan configs).
-- [ ] **2.3** Create `data/voices.json` defining factory clicks (`WOOD`, `RIM`, `HAT`, `BEEP`, `SUB`, etc.) in JSON synth recipe format.
-- [ ] **2.4** Build `core/synth_forge.gd` and `core/click_player.gd` to pre-bake 44.1 kHz stereo `AudioStreamWAV` buffers with Master Volume, unified Stereo/Mono sum, independent Bank A & Bank B Downbeat/Beat/DIV voice slots, and independent Bank A & Bank B Downbeat/DIV pan sliders (`-1.0` to `+1.0`).
-- [ ] **2.5** Write headless unit tests in `tests/` verifying exact subdivision timestamps, zero drift, `1–8` step/DIV per-bank routing, and JSON voice baking.
+### Section 1: Repository Setup & Locked Viewport [COMPLETE]
+- [x] **1.1** Initialize `ellis-the-grey/literal-click-bait` with the 5 branches (`main`, `release`, `stage`, `test`, `fuckitweball`), `.gitignore`, `.editorconfig`, `.gitattributes`, `LICENSE` (MIT), `README.md`, and `CONTRIBUTING.md`.
+- [x] **1.2** Create the standardized folder skeleton (`core/`, `services/`, `scenes/`, `ui/`, `shaders/`, `data/`, `i18n/`, `assets/`, `tests/`, `tools/`, `docs/`).
+- [x] **1.3** Configure `project.godot` for `1080x2340` (19.5:9), `canvas_items` stretch, `keep` aspect, portrait lock, and `4x` 2D MSAA.
+- [x] **1.4** Build `scenes/main.tscn` with a safe-area container wrapper (edge-to-edge on phones, black pillarbox on desktop/web).
 
-### Section 3: Persistence, Themes, Animated BGs & Smart Glitches
+### Section 2: PPQ-Free Core Engine & Per-Bank JSON Stereo Synth [COMPLETE]
+- [x] **2.1** Build `core/beat_clock.gd` using monotonic `Time.get_ticks_usec()` continuous beat-phase math (`20–420 BPM`, exact `DIV 1–8`, tap tempo, drift-free live BPM drag; verified `<= 1 us` max delta across multi-hour runs).
+- [x] **2.2** Port and clean `core/bank_state.gd` and `core/chain_router.gd` (`1–8` steps per bank, `1–8` DIV per bank, Bank A/B chaining, muted-step gating, independent per-bank voice & pan configs defaulting to `0.0` center).
+- [x] **2.3** Create `data/voices.json` defining factory clicks (`WOOD`, `RIM`, `HAT`, `BEEP`, `SUB`, `CLAVE`, `TICK`, `PULSE`) in JSON synth recipe format + `core/voice_bank.gd` (`user://voices.json` Save / Revert / Factory lifecycle).
+- [x] **2.4** Build `core/synth_forge.gd` and `core/click_player.gd` to pre-bake 44.1 kHz stereo `AudioStreamWAV` buffers with Master Volume, unified Stereo/Mono sum, independent Bank A & Bank B Downbeat/Beat/DIV voice slots, and independent Bank A & Bank B Downbeat/DIV pan sliders (`-1.0` to `+1.0`).
+- [x] **2.5** Write headless unit tests and extreme verification suites in `tests/` (archived to `archive/test results/2026.12.22/`):
+  - Unit tests (`test_beat_clock.gd`, `test_chain_router.gd`, `test_synth_forge.gd`) — all passing.
+  - 4x 30s real-time preliminary checks (`run_preliminary_pulse_checks.gd`) — `0 us` delta.
+  - 192-run 30s simulated matrix (`run_bank_a_matrix_sim.gd`: 64 Bank A + 64 Bank B + 64 random `A <-> B` combos, 37,265 pulses) — `192/192 PASS`.
+  - 30-hour extreme endurance simulation (`run_extreme_sim_endurance.gd`: 2x 1h, 2x 2h, 2x 4h, 2x 8h, 1,919,700 pulses) — `8/8 PASS`.
+  - 5-minute (300s) extreme real-time `A <-> B` check (`run_extreme_rt_check.gd -- 300`, 690/690 pulses, 0 routing mismatches) — `PASS`.
+
+### Section 3: Persistence, Themes, Animated BGs & Smart Glitches [NEXT]
 - [ ] **3.1** Build `services/earreverent_prefs.gd` (`user://earreverent_prefs.json`) and `services/session_store.gd` (`user://last_session.cfg` + `user://presets/` + Factory Reset).
 - [ ] **3.2** Create read-only `data/themes.json` (`F1–F8` pure Primary+Secondary palettes including high-contrast dark/light peers) and `services/theme_manager.gd` (`C1–C8` user slots in `user://themes.json`).
-- [ ] **3.3** Build `scenes/bg_animated.tscn` with procedural `apple2_grid`, `apple2_typewriter` (`spacewar_1962.txt` + user `.txt`), `matrix_digital_rain`, `honeycomb_curtain`, and `none` (strictly continuous subtle motion).
-- [ ] **3.4** Build `services/glitch_registry.gd` and decoupled `shaders/` (zero-idle-CPU decay, Baseline Display FX sliders, 4 Burst FX toggles, 4 Trigger Modes: Off / Touch / Rhythm-Coupled / Ambient, Master Intensity).
+- [ ] **3.3** Build `scenes/bg_animated.tscn` with procedural `apple2_grid`, `apple2_typewriter` (`spacewar_1962.txt` + user `.txt`), `matrix_digital_rain`, `honeycomb_curtain`, and `none`.
+- [ ] **3.4** Build `services/glitch_registry.gd` and decoupled `shaders/` (zero-idle-CPU decay, Baseline Display FX sliders, 4 Burst FX toggles, 4 Trigger Modes, Master Intensity).
 
 ### Section 4: Dynamic Polygon Focus Mode & Beat Editor
 - [ ] **4.1** Build reusable polygon math helper (`ui/common/poly_math.gd`) supporting `DIV 1–8`, Flat-Side Down (Bank A), and Flat-Side Up automatic flip (Bank B).
