@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://c6ya7jtyiihk"]
+
+[ext_resource type="Script" uid="uid://cg22v51mq3wt4" path="res://scenes/main.gd" id="1_main"]
+
+[node name="Main" type="Control" unique_id=1070652934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="BackgroundFill" type="ColorRect" parent="." unique_id=1916871148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SafeAreaContainer" type="MarginContainer" parent="." unique_id=1398189526]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageRoot" type="Control" parent="SafeAreaContainer" unique_id=538136706]
+layout_mode = 2
+
+[node name="TempHarness" type="VBoxContainer" parent="SafeAreaContainer/StageRoot" unique_id=2123606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="Label" parent="SafeAreaContainer/StageRoot/TempHarness" unique_id=366154140]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "STEP 2.5 CENTER-PAN & 30s TEST HARNESS"
+autowrap_mode = 2
+
+[node name="TimerRow" type="HBoxContainer" parent="SafeAreaContainer/StageRoot/TempHarness" unique_id=785352257]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TimerBar" type="ProgressBar" parent="SafeAreaContainer/StageRoot/TempHarness/TimerRow" unique_id=1443683185]
+custom_minimum_size = Vector2(540, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 30.0
+show_percentage = false
+
+[node name="TimerLabel" type="Label" parent="SafeAreaContainer/StageRoot/TempHarness/TimerRow" unique_id=2098567075]
+custom_minimum_size = Vector2(360, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "00.0 / 30.0s | Pulses: 0"
+vertical_alignment = 1
+
+[node name="ControlsRow1" type="HBoxContainer" parent="SafeAreaContainer/StageRoot/TempHarness" unique_id=889924570]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartStopBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1" unique_id=1171243810]
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "START / STOP"
+
+[node name="Run30sBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1" unique_id=1567447478]
+custom_minimum_size = Vector2(220, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RUN 30s TIMED"
+
+[node name="ToggleBankBBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1" unique_id=2048969553]
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "TOGGLE BANK B"
+
+[node name="StereoMonoBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1" unique_id=865722294]
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "STEREO / MONO"
+
+[node name="ControlsRow2" type="HBoxContainer" parent="SafeAreaContainer/StageRoot/TempHarness" unique_id=1621888762]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CycleAVoicesBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2" unique_id=281186021]
+custom_minimum_size = Vector2(260, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CYCLE A VOICES"
+
+[node name="DivPlusBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2" unique_id=163608314]
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "A DIV +1"
+
+[node name="BpmMinusBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2" unique_id=905368587]
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "BPM -15"
+
+[node name="BpmPlusBtn" type="Button" parent="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2" unique_id=401371027]
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "BPM +15"
+
+[node name="LogView" type="RichTextLabel" parent="SafeAreaContainer/StageRoot/TempHarness" unique_id=463682352]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.2, 1, 0.4, 1)
+scroll_following = true
+
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1/StartStopBtn" to="." method="_on_toggle_play_pressed"]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1/Run30sBtn" to="." method="_on_run_30s_check_pressed"]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1/ToggleBankBBtn" to="." method="_on_toggle_bank_b_pressed"]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow1/StereoMonoBtn" to="." method="_on_toggle_mono_pressed"]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2/CycleAVoicesBtn" to="." method="_on_cycle_bank_a_voices_pressed"]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2/DivPlusBtn" to="." method="_on_div_delta_pressed" binds= [1]]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2/BpmMinusBtn" to="." method="_on_bpm_delta_pressed" binds= [-15.0]]
+[connection signal="pressed" from="SafeAreaContainer/StageRoot/TempHarness/ControlsRow2/BpmPlusBtn" to="." method="_on_bpm_delta_pressed" binds= [15.0]]
